@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">Game Details - SNAPPED</title>
+  <meta id="pageMetaDesc" name="description" content="Download PC Games for low spec." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.48.1/dist/umd/supabase.js"></script>
+  <script src="fallback-games.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner container">
+      <div class="navbar-brand">
+        <a href="/" class="logo">
+          <span class="logo-mark">S</span>
+          <span class="logo-text">SNAPPED</span>
+        </a>
+      </div>
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search games, categories, or system tags" aria-label="Search games" />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="gameMainContent" class="detail-placeholder">
+      <div class="loading-panel">
+        <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
+        <p>Fetching game details...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

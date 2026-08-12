@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/css/(.*)", "destination": "/css/$1" },
+    { "source": "/js/(.*)", "destination": "/js/$1" },
+    { "source": "/assets/(.*)", "destination": "/assets/$1" },
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/:id", "destination": "/game.html?id=:id" }
+  ]
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SNAPPED.GAMES — Lightweight PC Game Catalog</title>
+  <meta name="description" content="Discover curated low-spec PC games with verified downloads, minimal requirements, and fast browsing." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.48.1/dist/umd/supabase.js"></script>
+  <script src="fallback-games.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner container">
+      <div class="navbar-brand">
+        <a href="/" class="logo">
+          <span class="logo-mark">S</span>
+          <span class="logo-text">SNAPPED</span>
+        </a>
+      </div>
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input id="searchInput" type="search" placeholder="Search games, categories, or system tags" aria-label="Search games" />
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container simple-hero">
+      <div class="hero-copy">
+        <span class="eyebrow">SNAPPED Game Catalog</span>
+        <h1>Discover lightweight PC games built for fast downloads and smooth play.</h1>
+        <p>Browse curated titles with fast previews, category filters, and offline-ready fallback games when Supabase is unavailable.</p>
+        <div class="hero-actions">
+          <a href="#catalogSection" class="btn btn-primary">Browse Catalog</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section container" id="catalogSection">
+      <div class="catalog-header">
+        <div>
+          <p class="section-label">Featured collection</p>
+          <h2>Curated low-spec PC games</h2>
+          <p class="section-copy">Search titles, filter by category, and preview each game before downloading.</p>
+        </div>
+        <p id="catalogCount" class="catalog-count">Loading games...</p>
+      </div>
+
+      <div class="category-pills" id="categoryPills"></div>
+      <div class="games-grid" id="homeGameList"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="/" class="logo">SNAPPED<span>.GAMES</span></a>
+        <p class="footer-copy">Lightweight PC games, curated for quick downloads and easy play.</p>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="#catalogSection">Catalog</a></li>
+          <li><a href="game.html">Game details</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>support@snapped.games</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>
