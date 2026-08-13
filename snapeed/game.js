@@ -56,6 +56,12 @@ async function loadGameDetails() {
     return;
   }
 
+  const localGame = (window.fallbackGames || []).find(item => item.id === gameId);
+  if (localGame) {
+    renderGameDetails(localGame, mainContent);
+    return;
+  }
+
   try {
     const { data: game, error } = await supabaseClient
       .from('games')
@@ -64,12 +70,6 @@ async function loadGameDetails() {
       .single();
 
     if (error || !game) {
-      const localGame = (window.fallbackGames || []).find(item => item.id === gameId);
-      if (localGame) {
-        renderGameDetails(localGame, mainContent);
-        return;
-      }
-
       mainContent.innerHTML = `
         <div style="text-align:center; padding: 4rem 1rem;">
           <h2>404 - Game Not Found</h2>

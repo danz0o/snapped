@@ -79,7 +79,9 @@ async function loadHomeGames() {
       .select('*')
       .order('title', { ascending: true });
 
-    if (error || !data || data.length === 0) {
+    const usableGames = data?.filter(game => game.id && game.title && game.hero_image) || [];
+
+    if (error || usableGames.length === 0) {
       console.warn('Supabase fetch failed or returned no games, using local fallback. Error:', error);
       homeGamesCache = window.fallbackGames || [];
       renderCategoryPills(getUniqueCategories(homeGamesCache));
@@ -88,7 +90,7 @@ async function loadHomeGames() {
       return;
     }
 
-    homeGamesCache = data;
+    homeGamesCache = usableGames;
     renderCategoryPills(getUniqueCategories(homeGamesCache));
     renderGamesGrid(applyFilters());
 
